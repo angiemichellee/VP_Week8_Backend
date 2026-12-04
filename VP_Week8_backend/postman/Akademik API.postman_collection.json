@@ -1,0 +1,262 @@
+{
+  "info": {
+    "name": "Akademik API (Week 8)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Mahasiswa",
+      "item": [
+        {
+          "name": "Create Mahasiswa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Fajar Nugroho\",\n  \"nim\": \"0706012410006\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get All Mahasiswa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Mahasiswa",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/6",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "6"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Fajar N.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Mahasiswa",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/6",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "6"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Mahasiswa to Mata Kuliah",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/6/matakuliah",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "6",
+                "matakuliah"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matakuliahId\": 1,\n  \"tanggalKelas\": \"2026-12-21\",\n  \"jamKelas\": \"13:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "MataKuliah",
+      "item": [
+        {
+          "name": "Create Mata Kuliah",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/matakuliah",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matakuliah"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Data Science\",\n  \"kode\": \"DS001\",\n  \"namaDosen\": \"Rina Wulandari\",\n  \"imageUrl\": \"https://picsum.photos/seed/ds/400/300\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get All Mata Kuliah + Mahasiswa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/matakuliah",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matakuliah"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Jadwal Kelas by Mata Kuliah ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/matakuliah/1/jadwal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matakuliah",
+                "1",
+                "jadwal"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Mata Kuliah",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/matakuliah/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matakuliah",
+                "3"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaDosen\": \"Dosen Baru\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete Mata Kuliah",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/matakuliah/3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "matakuliah",
+                "3"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
